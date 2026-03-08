@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cité du Port-Royal | Hiérarchie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Styles intégrés pour hébergement en ligne */
+        :root {
+            --primary-gold: #FFD700;
+            --dark-gold: #B8860B;
+            --light-gold: #FFF8DC;
+            --royal-purple: #4B0082;
+            --dark-purple: #2E0854;
+            --blood-red: #8B0000;
+            --dark-bg: #0A0A0A;
+            --card-bg: rgba(20, 20, 20, 0.9);
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8B8B8;
+            --accent-blue: #1E90FF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--royal-purple) 50%, var(--blood-red) 100%);
+        }
+
+        .background-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(75, 0, 130, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+            animation: backgroundMove 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particles::before,
+        .particles::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-gold);
+            animation: float 15s linear infinite;
+        }
+
+        .particles::before {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particles::after {
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+        }
+
+        .nav-logo i {
+            font-size: 2rem;
+            animation: crownGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes crownGlow {
+            0%, 100% { 
+                text-shadow: 0 0 10px var(--primary-gold);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 20px var(--primary-gold);
+                transform: scale(1.1);
+            }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-gold);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .main-container {
+            margin-top: 80px;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--light-gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .title-line {
+            display: block;
+        }
+
+        .subtitle {
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item i {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+        }
+
+        .stat-item span {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .crown-icon {
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            border: 3px solid var(--primary-gold);
+            animation: crownRotate 10s linear infinite;
+        }
+
+        .crown-icon i {
+            font-size: 6rem;
+            color: var(--primary-gold);
+            animation: crownPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes crownRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes crownPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hierarchy-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .hierarchy-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hierarchy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hierarchy-visual {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hierarchy-level {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .level-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            color: var(--primary-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .level-indicator i {
+            font-size: 1.2rem;
+        }
+
+        .member-card {
+            display: flex;
+            align-items: center;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .member-card:hover::before {
+            opacity: 1;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .boss {
+            border-color: var(--primary-gold);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(30, 30, 30, 0.8) 100%);
+        }
+
+        .co-boss {
+            border-color: var(--dark-purple);
+            background: linear-gradient(135deg, rgba(75, 0, 130, 0.1) 0%, rgba(30, 30, 30, 0.8) 100%);
+        }
+
+        .specialist {
+            border-color: var(--accent-blue);
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.1) 0%, rgba(30, 30, 30, 0.8) 100%);
+        }
+
+        .dealer {
+            border-color: var(--blood-red);
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.1) 0%, rgba(30, 30, 30, 0.8) 100%);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-right: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .boss .member-avatar {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--dark-gold) 100%);
+            color: var(--dark-bg);
+        }
+
+        .co-boss .member-avatar {
+            background: linear-gradient(135deg, var(--royal-purple) 0%, var(--dark-purple) 100%);
+            color: var(--text-primary);
+        }
+
+        .specialist .member-avatar {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #0066CC 100%);
+            color: var(--text-primary);
+        }
+
+        .dealer .member-avatar {
+            background: linear-gradient(135deg, var(--blood-red) 0%, #660000 100%);
+            color: var(--text-primary);
+        }
+
+        .member-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .member-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary-gold);
+        }
+
+        .co-boss .member-title {
+            color: var(--royal-purple);
+        }
+
+        .specialist .member-title {
+            color: var(--accent-blue);
+        }
+
+        .dealer .member-title {
+            color: var(--blood-red);
+        }
+
+        .member-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .member-description {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .member-description i {
+            color: var(--primary-gold);
+        }
+
+        .member-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .connection-line {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .connection-line::before {
+            content: '';
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-gold) 0%, transparent 100%);
+        }
+
+        .line-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            box-shadow: 0 0 20px var(--primary-gold);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .footer {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            color: var(--primary-gold);
+        }
+
+        .footer-logo i {
+            font-size: 1.5rem;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hierarchy-card {
+                padding: 1.5rem;
+            }
+            
+            .member-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .member-avatar {
+                margin-right: 0;
+            }
+            
+            .member-badge {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Arrière-plan animé -->
+    <div class="background-container">
+        <div class="particles"></div>
+        <div class="overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <i class="fas fa-crown"></i>
+                <span>La Cité du Port-Royal</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#hierarchy" class="nav-link active">Hiérarchie</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Principale -->
+    <main class="main-container">
+        <!-- Header -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">LA CITÉ</span>
+                    <span class="title-line subtitle">DU PORT-ROYAL</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Organisation criminelle • Contrôle du port • Pouvoir absolu
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span>6 Membres</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-anchor"></i>
+                        <span>Port Contrôlé</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-coins"></i>
+                        <span>Empire Établi</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="crown-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Hiérarchie -->
+        <section id="hierarchy" class="hierarchy-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-sitemap"></i>
+                    Hiérarchie du Pouvoir
+                </h2>
+                <p class="section-subtitle">Structure organisationnelle de la cité</p>
+            </div>
+
+            <!-- Carte de hiérarchie stylisée -->
+            <div class="hierarchy-card">
+                <div class="hierarchy-visual">
+                    <!-- Niveau 1: CHEF -->
+                    <div class="hierarchy-level level-1">
+                        <div class="level-indicator">
+                            <i class="fas fa-crown"></i>
+                            <span>NIVEAU 1</span>
+                        </div>
+                        <div class="member-card boss">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-crown"></i>
+                            </div>
+                            <div class="member-info">
+                                <h3 class="member-title">CHEF</h3>
+                                <p class="member-name">Tiago.fiveM</p>
+                                <div class="member-description">
+                                    <i class="fas fa-star"></i>
+                                    <span>Leader suprême</span>
+                                </div>
+                            </div>
+                            <div class="member-badge">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ligne de connexion -->
+                    <div class="connection-line">
+                        <div class="line-dot"></div>
+                    </div>
+
+                    <!-- Niveau 2: CO CHEF -->
+                    <div class="hierarchy-level level-2">
+                        <div class="level-indicator">
+                            <i class="fas fa-user-shield"></i>
+                            <span>NIVEAU 2</span>
+                        </div>
+                        <div class="member-card co-boss">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="member-info">
+                                <h3 class="member-title">CO CHEF</h3>
+                                <p class="member-name">Hm879</p>
+                                <div class="member-description">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Second en commandement</span>
+                                </div>
+                            </div>
+                            <div class="member-badge">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ligne de connexion -->
+                    <div class="connection-line">
+                        <div class="line-dot"></div>
+                    </div>
+
+                    <!-- Niveau 3: CRÉATEUR DROGUE -->
+                    <div class="hierarchy-level level-3">
+                        <div class="level-indicator">
+                            <i class="fas fa-flask"></i>
+                            <span>NIVEAU 3</span>
+                        </div>
+                        <div class="member-card specialist">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-ninja"></i>
+                            </div>
+                            <div class="member-info">
+                                <h3 class="member-title">CRÉATEUR DROGUE</h3>
+                                <p class="member-name">Jason92</p>
+                                <div class="member-description">
+                                    <i class="fas fa-pills"></i>
+                                    <span>Production et qualité</span>
+                                </div>
+                            </div>
+                            <div class="member-badge">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ligne de connexion -->
+                    <div class="connection-line">
+                        <div class="line-dot"></div>
+                    </div>
+
+                    <!-- Niveau 4: DEALEUR / GUETTEUR -->
+                    <div class="hierarchy-level level-4">
+                        <div class="level-indicator">
+                            <i class="fas fa-eye"></i>
+                            <span>NIVEAU 4</span>
+                        </div>
+                        <div class="member-card dealer">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <div class="member-info">
+                                <h3 class="member-title">DEALEUR / GUETTEUR</h3>
+                                <p class="member-name">Lorenzo141112</p>
+                                <div class="member-description">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Ventes et surveillance</span>
+                                </div>
+                            </div>
+                            <div class="member-badge">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-crown"></i>
+                <span>La Cité du Port-Royal</span>
+            </div>
+            <div class="footer-text">
+                <p>&copy; 2024 La Cité du Port-Royal. Tous droits réservés.</p>
+                <p>Organisation virtuelle • FiveM RP</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animations simples
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation des cartes membres
+            const cards = document.querySelectorAll('.member-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 300);
+            });
+        });
+    </script>
+</body>
+</html>
